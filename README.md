@@ -20,11 +20,11 @@
 </p>
 
 **TL;DR.** Personalizing a text-to-image diffusion model with a sequence of new concepts usually
-means either forgetting the earlier ones or storing a separate adapter for each, so the model grows
+means either forgetting the earlier ones or storing a separate LoRA for each, so the model grows
 with every concept. CLASP replaces the store with a single hypernetwork of fixed size: from a compact
-task embedding it generates each concept's low-rank adapter for a frozen diffusion model, and from
+task embedding it generates each concept's LoRA for a frozen diffusion model, and from
 the same embedding and a bounding box it generates tokens that place the concept where the user
-asks. An output-space regularizer keeps the adapters of earlier concepts in place as new ones are
+asks. An output-space regularizer keeps the LoRAs of earlier concepts in place as new ones are
 learned. On the CIFC benchmark, CLASP forgets about four times less than CIDM and twenty-three times
 less than sequential fine-tuning, and it keeps learning to a hundred concepts at the same size and
 generation cost.
